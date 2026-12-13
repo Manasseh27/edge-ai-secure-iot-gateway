@@ -1,0 +1,40 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime data
+logs/
+datasets/raw/
+datasets/processed/
+datasets/baseline/
+database/*/data/
+*.pcap
+*.pcapng
+
+# Trained models
+artifacts/models/
+*.pkl
+*.joblib
+*.pt
+*.pth
+
+# Editors
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.swp
