@@ -1,0 +1,29 @@
+server:
+  ip: 10.10.10.15
+  http_port: 8080
+  udp_port: 5000
+
+camera:
+  interval: 1.0
+  jitter: 0.15
+  packets_per_interval: 8
+  payload_min: 900
+  payload_max: 1300
+
+hvac:
+  interval: 5.0
+  jitter: 0.5
+  temperature_min: 22.0
+  temperature_max: 27.0
+  humidity_min: 40.0
+  humidity_max: 65.0
+
+lock:
+  interval: 8.0
+  jitter: 1.0
+  unlock_probability: 0.10
+
+printer:
+  interval: 12.0
+  jitter: 2.0
+  job_probability: 0.15
