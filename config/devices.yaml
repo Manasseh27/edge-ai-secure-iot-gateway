@@ -1,0 +1,46 @@
+network:
+  bridge: iot-bridge
+  subnet: 10.10.10.0/24
+  gateway_ip: 10.10.10.1
+  mirror_interface: mirror0
+
+devices:
+  - id: IOT-001
+    name: IP Camera
+    type: camera
+    namespace: iot-camera
+    host_interface: veth-camera
+    ip: 10.10.10.11
+    mac: "02:00:00:00:00:11"
+
+  - id: IOT-002
+    name: HVAC Controller
+    type: hvac
+    namespace: iot-hvac
+    host_interface: veth-hvac
+    ip: 10.10.10.12
+    mac: "02:00:00:00:00:12"
+
+  - id: IOT-003
+    name: Smart Lock
+    type: smart_lock
+    namespace: iot-lock
+    host_interface: veth-lock
+    ip: 10.10.10.13
+    mac: "02:00:00:00:00:13"
+
+  - id: IOT-004
+    name: Network Printer
+    type: printer
+    namespace: iot-printer
+    host_interface: veth-printer
+    ip: 10.10.10.14
+    mac: "02:00:00:00:00:14"
+
+  - id: IOT-005
+    name: File Server
+    type: server
+    namespace: iot-server
+    host_interface: veth-server
+    ip: 10.10.10.15
+    mac: "02:00:00:00:00:15"
