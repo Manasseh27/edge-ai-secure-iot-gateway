@@ -38,3 +38,4 @@ artifacts/models/
 # Temporary files
 *.tmp
 *.swp
+runtime/
