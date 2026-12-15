@@ -39,3 +39,4 @@ artifacts/models/
 *.tmp
 *.swp
 runtime/
+/config/suricata/suricata.yaml
