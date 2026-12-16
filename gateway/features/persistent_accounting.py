@@ -1,3 +1,8 @@
+
+from gateway.features.reconciliation import (
+    reconcile_completed_flow
+)
+
 import json
 
 from dataclasses import asdict
@@ -61,7 +66,12 @@ class PersistentAccounting:
             CREATE INDEX IF NOT EXISTS idx_delta_destination
             ON traffic_deltas(destination_device, timestamp);
 
-            CREATE TABLE IF NOT EXISTS accounting_checkpoint (
+            
+            CREATE INDEX IF NOT EXISTS
+                idx_traffic_delta_session_flow
+            ON traffic_deltas(session_id, flow_id);
+
+CREATE TABLE IF NOT EXISTS accounting_checkpoint (
                 id INTEGER PRIMARY KEY CHECK (id = 1),
                 last_rowid INTEGER NOT NULL
             );
@@ -129,6 +139,25 @@ class PersistentAccounting:
             json.dumps(asdict(state))
         ))
 
+
+    def accounted_counters(self, session_id, flow_id):
+
+        row = self.connection.execute("""
+            SELECT
+                COALESCE(SUM(orig_pkts), 0),
+                COALESCE(SUM(resp_pkts), 0),
+                COALESCE(SUM(orig_ip_bytes), 0),
+                COALESCE(SUM(resp_ip_bytes), 0)
+            FROM traffic_deltas
+            WHERE session_id = ?
+              AND flow_id = ?
+        """, (
+            session_id,
+            flow_id
+        )).fetchone()
+
+        return dict(zip(COUNTERS, row))
+
     def process_event(self, event):
 
         if event.sensor != "zeek":
@@ -190,6 +219,19 @@ class PersistentAccounting:
                     setattr(result, name, value)
 
             result.baseline = False
+
+        if result.closed:
+
+            previously_accounted = self.accounted_counters(
+                event.session_id,
+                event.flow_id
+            )
+
+            reconcile_completed_flow(
+                event,
+                result,
+                previously_accounted
+            )
 
         self.save_state(
             *key,
