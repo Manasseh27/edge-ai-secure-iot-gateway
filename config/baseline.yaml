@@ -1,0 +1,36 @@
+baseline:
+  dataset_version: "1.0.0"
+
+  development_duration_minutes: 30
+  target_duration_hours: 24
+
+  minimum_samples_per_device: 300
+
+  window_seconds: 60
+  sampling_interval_seconds: 5
+
+  quality:
+    require_validated_capture: true
+    require_post_correction_window: true
+    require_candidate_status: true
+    reject_missing_counters: true
+    reject_counter_regressions: true
+    reject_nonfinite_features: true
+    reject_ids_alert_windows: true
+    reject_http_without_packets: true
+
+  split:
+    strategy: chronological
+    training: 0.70
+    calibration: 0.15
+    testing: 0.15
+    boundary_gap_seconds: 60
+
+  reproducibility:
+    random_seed: 42
+
+  storage:
+    directory: datasets/baseline
+    format: csv
+    include_manifest: true
+    include_sha256: true
