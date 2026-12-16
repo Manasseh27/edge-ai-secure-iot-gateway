@@ -1,0 +1,30 @@
+risk:
+  policy_version: "1.0.0"
+
+  weights:
+    statistical: 25
+    invariants: 30
+    ids: 35
+    persistence: 10
+
+  persistence:
+    minimum_consecutive_windows: 3
+    maximum_consecutive_windows: 6
+    maximum_window_gap_seconds: 10
+
+  evidence:
+    invariant_saturation_count: 3
+    ids_saturation_count: 3
+
+  thresholds:
+    normal_max: 30
+    elevated_max: 50
+    suspicious_max: 70
+    high_max: 85
+
+  processing:
+    interval_seconds: 5
+    maximum_observation_age_seconds: 45
+
+  enforcement:
+    automatic_quarantine: false
