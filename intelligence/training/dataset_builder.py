@@ -472,6 +472,22 @@ def main():
             )
         )
 
+        # Preserve ownership for the invoking user when
+        # database access requires elevated privileges.
+        import os
+
+        if os.geteuid() == 0:
+            uid = os.environ.get("SUDO_UID")
+            gid = os.environ.get("SUDO_GID")
+
+            if uid is not None and gid is not None:
+                uid, gid = int(uid), int(gid)
+
+                for item in staging.rglob("*"):
+                    os.chown(item, uid, gid)
+
+                os.chown(staging, uid, gid)
+
         staging.rename(target)
 
     except BaseException:

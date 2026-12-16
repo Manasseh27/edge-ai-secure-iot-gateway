@@ -1,0 +1,54 @@
+intelligence:
+
+  model_version: "1.0.0"
+
+  dataset_version: "1.0.0"
+
+  random_seed: 42
+
+  preprocessing:
+    scaler: robust
+    constant_tolerance: 0.000000001
+    minimum_variable_features: 2
+
+  isolation_forest:
+    enabled: true
+    n_estimators: 200
+    max_samples: auto
+    contamination: auto
+    n_jobs: 2
+
+  one_class_svm:
+    enabled: true
+    kernel: rbf
+    gamma: scale
+    nu: 0.05
+
+  autoencoder:
+    enabled: true
+    hidden_dimensions: [16, 8]
+    latent_dimension: 4
+    learning_rate: 0.001
+    batch_size: 32
+    epochs: 100
+    device: cpu
+
+  invariants:
+    enabled: true
+    absolute_tolerance: 0.000000001
+    relative_tolerance: 0.000001
+
+  calibration:
+    method: empirical_percentile
+    anomaly_percentile: 95
+
+  ensemble:
+    isolation_forest_weight: 0.3333333333
+    one_class_svm_weight: 0.3333333333
+    autoencoder_weight: 0.3333333334
+
+  inference:
+    interval_seconds: 5
+
+  storage:
+    directory: artifacts/models
