@@ -1,0 +1,16 @@
+feature_engine:
+  schema_version: "1.0.0"
+  window_seconds: 60
+  refresh_seconds: 5
+  allowed_lateness_seconds: 10
+  minimum_observations: 3
+
+  quality:
+    require_validated_zeek_session: true
+    reject_counter_regressions: true
+    reject_missing_counters: true
+
+  training:
+    include_security_alert_features: false
+    include_quality_features: false
+    require_complete_window: true
