@@ -1,0 +1,25 @@
+cdcac:
+  algorithm_version: "1.0.0"
+
+  correlation:
+    minimum_device_risk: 50
+    temporal_window_seconds: 90
+    minimum_chain_depth: 3
+    maximum_chain_depth: 5
+
+    require_communication_evidence: true
+    require_protocol_evidence: true
+
+  propagation:
+    depth_weight: 20
+    temporal_weight: 500
+    minimum_time_spread_seconds: 5
+    maximum_score: 100
+    alert_threshold: 70
+
+  processing:
+    interval_seconds: 5
+    history_seconds: 300
+
+  enforcement:
+    automatic_quarantine: false
