@@ -89,8 +89,9 @@ def system_health():
         )
 
     run([
-        "bash",
-        str(ROOT / "scripts/status_devices.sh")
+        PYTHON,
+        str(ROOT / "scripts/device_manager.py"),
+        "status"
     ])
 
 
@@ -356,11 +357,82 @@ def evaluation():
 
     heading("CONTROLLED SYNTHETIC CDCAC EVALUATION")
 
-    run([
-        PYTHON,
-        "-m",
-        "simulation.scenarios.cdcac_evaluation"
-    ])
+    report_path = (
+        ROOT / "documentation/reports"
+        / "cdcac_synthetic_evaluation.json"
+    )
+
+    if not report_path.is_file():
+
+        print("Evaluation report unavailable")
+
+        return
+
+    report = json.loads(report_path.read_text())
+
+    print("Evaluation type:", report["evaluation_type"])
+    print("Generated at:", report["generated_at"])
+    print("Algorithm version:", report["algorithm_version"])
+
+    print()
+
+    print(
+        f"{'Scenario':40}"
+        f"{'Expected':>10}"
+        f"{'Actual':>10}"
+        f"{'Chains':>10}"
+        f"{'Result':>10}"
+    )
+
+    print("-" * 80)
+
+    for row in report["results"]:
+
+        expected = "ALERT" if row["expected_alert"] else "NONE"
+
+        actual = "ALERT" if row["predicted_alert"] else "NONE"
+
+        status = "PASS" if row["passed"] else "FAIL"
+
+        print(
+            f"{row['scenario']:40}"
+            f"{expected:>10}"
+            f"{actual:>10}"
+            f"{row['chain_count']:>10}"
+            f"{status:>10}"
+        )
+
+    print("\n===== MEASURED EVALUATION RESULTS =====")
+
+    print(json.dumps(report["summary"], indent=2))
+
+    print("\n===== STRONGEST POSITIVE SCENARIO =====")
+
+    chains = [
+        row["strongest_chain"]
+        for row in report["results"]
+        if row["strongest_chain"] is not None
+    ]
+
+    if chains:
+
+        strongest = max(
+            chains,
+            key=lambda item: (
+                item["depth"],
+                item["propagation_score"]
+            )
+        )
+
+        print(json.dumps(strongest, indent=2))
+
+    print("\n===== EVALUATION LIMITATIONS =====")
+
+    for limitation in report["limitations"]:
+
+        print("-", limitation)
+
+    print("\nAutomatic quarantine: DISABLED")
 
 
 def tests():
