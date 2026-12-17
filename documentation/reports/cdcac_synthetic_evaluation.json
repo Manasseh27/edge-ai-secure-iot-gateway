@@ -1,0 +1,237 @@
+{
+  "project": "Edge AI Secure IoT Gateway",
+  "evaluation_type": "synthetic_algorithm_scenarios",
+  "algorithm_version": "1.0.0",
+  "generated_at": "2026-12-17T18:18:35.900992+00:00",
+  "summary": {
+    "total_scenarios": 12,
+    "passed": 12,
+    "true_positive": 3,
+    "true_negative": 9,
+    "false_positive": 0,
+    "false_negative": 0,
+    "scenario_pass_rate": 100.0,
+    "mean_execution_ms": 0.0648
+  },
+  "results": [
+    {
+      "scenario": "Normal network behavior",
+      "expected_alert": false,
+      "predicted_alert": false,
+      "passed": true,
+      "node_count": 0,
+      "edge_count": 0,
+      "chain_count": 0,
+      "alert_candidate_count": 0,
+      "execution_ms": 0.4366,
+      "strongest_chain": null
+    },
+    {
+      "scenario": "Single suspicious device",
+      "expected_alert": false,
+      "predicted_alert": false,
+      "passed": true,
+      "node_count": 1,
+      "edge_count": 0,
+      "chain_count": 0,
+      "alert_candidate_count": 0,
+      "execution_ms": 0.0302,
+      "strongest_chain": null
+    },
+    {
+      "scenario": "Unrelated suspicious devices",
+      "expected_alert": false,
+      "predicted_alert": false,
+      "passed": true,
+      "node_count": 3,
+      "edge_count": 0,
+      "chain_count": 0,
+      "alert_candidate_count": 0,
+      "execution_ms": 0.0319,
+      "strongest_chain": null
+    },
+    {
+      "scenario": "Unqualified protocol evidence",
+      "expected_alert": false,
+      "predicted_alert": false,
+      "passed": true,
+      "node_count": 3,
+      "edge_count": 0,
+      "chain_count": 0,
+      "alert_candidate_count": 0,
+      "execution_ms": 0.0232,
+      "strongest_chain": null
+    },
+    {
+      "scenario": "Temporal window exceeded",
+      "expected_alert": false,
+      "predicted_alert": false,
+      "passed": true,
+      "node_count": 3,
+      "edge_count": 0,
+      "chain_count": 0,
+      "alert_candidate_count": 0,
+      "execution_ms": 0.0175,
+      "strongest_chain": null
+    },
+    {
+      "scenario": "Cross-session evidence",
+      "expected_alert": false,
+      "predicted_alert": false,
+      "passed": true,
+      "node_count": 3,
+      "edge_count": 0,
+      "chain_count": 0,
+      "alert_candidate_count": 0,
+      "execution_ms": 0.0203,
+      "strongest_chain": null
+    },
+    {
+      "scenario": "Incorrect communication direction",
+      "expected_alert": false,
+      "predicted_alert": false,
+      "passed": true,
+      "node_count": 3,
+      "edge_count": 0,
+      "chain_count": 0,
+      "alert_candidate_count": 0,
+      "execution_ms": 0.0158,
+      "strongest_chain": null
+    },
+    {
+      "scenario": "Two-device relationship",
+      "expected_alert": false,
+      "predicted_alert": false,
+      "passed": true,
+      "node_count": 2,
+      "edge_count": 1,
+      "chain_count": 0,
+      "alert_candidate_count": 0,
+      "execution_ms": 0.0181,
+      "strongest_chain": null
+    },
+    {
+      "scenario": "Valid three-device chain",
+      "expected_alert": true,
+      "predicted_alert": true,
+      "passed": true,
+      "node_count": 3,
+      "edge_count": 2,
+      "chain_count": 1,
+      "alert_candidate_count": 1,
+      "execution_ms": 0.0409,
+      "strongest_chain": {
+        "observation_ids": [
+          "controlled-synthetic-evaluation-IOT-001-0",
+          "controlled-synthetic-evaluation-IOT-002-20",
+          "controlled-synthetic-evaluation-IOT-003-40"
+        ],
+        "device_ids": [
+          "IOT-001",
+          "IOT-002",
+          "IOT-003"
+        ],
+        "evidence_ids": [
+          "controlled-synthetic-evaluation-IOT-002-IOT-001-10",
+          "controlled-synthetic-evaluation-IOT-003-IOT-002-30"
+        ],
+        "depth": 3,
+        "time_spread_seconds": 40.0,
+        "raw_propagation_score": 72.5,
+        "propagation_score": 72.5,
+        "alert_candidate": true
+      }
+    },
+    {
+      "scenario": "Valid four-device chain",
+      "expected_alert": true,
+      "predicted_alert": true,
+      "passed": true,
+      "node_count": 4,
+      "edge_count": 3,
+      "chain_count": 3,
+      "alert_candidate_count": 3,
+      "execution_ms": 0.0531,
+      "strongest_chain": {
+        "observation_ids": [
+          "controlled-synthetic-evaluation-IOT-001-0",
+          "controlled-synthetic-evaluation-IOT-002-20",
+          "controlled-synthetic-evaluation-IOT-003-40",
+          "controlled-synthetic-evaluation-IOT-004-60"
+        ],
+        "device_ids": [
+          "IOT-001",
+          "IOT-002",
+          "IOT-003",
+          "IOT-004"
+        ],
+        "evidence_ids": [
+          "controlled-synthetic-evaluation-IOT-002-IOT-001-10",
+          "controlled-synthetic-evaluation-IOT-003-IOT-002-30",
+          "controlled-synthetic-evaluation-IOT-004-IOT-003-50"
+        ],
+        "depth": 4,
+        "time_spread_seconds": 60.0,
+        "raw_propagation_score": 88.3333,
+        "propagation_score": 88.3333,
+        "alert_candidate": true
+      }
+    },
+    {
+      "scenario": "Valid five-device chain",
+      "expected_alert": true,
+      "predicted_alert": true,
+      "passed": true,
+      "node_count": 5,
+      "edge_count": 4,
+      "chain_count": 6,
+      "alert_candidate_count": 6,
+      "execution_ms": 0.0637,
+      "strongest_chain": {
+        "observation_ids": [
+          "controlled-synthetic-evaluation-IOT-001-0",
+          "controlled-synthetic-evaluation-IOT-002-20",
+          "controlled-synthetic-evaluation-IOT-003-40",
+          "controlled-synthetic-evaluation-IOT-004-60",
+          "controlled-synthetic-evaluation-IOT-005-80"
+        ],
+        "device_ids": [
+          "IOT-001",
+          "IOT-002",
+          "IOT-003",
+          "IOT-004",
+          "IOT-005"
+        ],
+        "evidence_ids": [
+          "controlled-synthetic-evaluation-IOT-002-IOT-001-10",
+          "controlled-synthetic-evaluation-IOT-003-IOT-002-30",
+          "controlled-synthetic-evaluation-IOT-004-IOT-003-50",
+          "controlled-synthetic-evaluation-IOT-005-IOT-004-70"
+        ],
+        "depth": 5,
+        "time_spread_seconds": 80.0,
+        "raw_propagation_score": 106.25,
+        "propagation_score": 100,
+        "alert_candidate": true
+      }
+    },
+    {
+      "scenario": "Repeated device observations",
+      "expected_alert": false,
+      "predicted_alert": false,
+      "passed": true,
+      "node_count": 3,
+      "edge_count": 2,
+      "chain_count": 0,
+      "alert_candidate_count": 0,
+      "execution_ms": 0.0257,
+      "strongest_chain": null
+    }
+  ],
+  "limitations": [
+    "Synthetic scenario evaluation only",
+    "Not a real-world detection accuracy estimate",
+    "No live database modifications",
+    "No automated containment"
+  ]
+}
