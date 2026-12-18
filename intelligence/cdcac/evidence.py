@@ -1,3 +1,8 @@
+import math
+
+from collections import defaultdict
+from datetime import timedelta
+
 from intelligence.cdcac.schema import (
     CommunicationEvidence,
     parse_time
@@ -18,8 +23,18 @@ class EvidenceQualifier:
         maximum_time_difference=10
     ):
 
-        if maximum_time_difference <= 0:
-            raise ValueError("Invalid evidence time tolerance")
+        if (
+            isinstance(maximum_time_difference, bool)
+            or not isinstance(
+                maximum_time_difference,
+                (int, float)
+            )
+            or not math.isfinite(maximum_time_difference)
+            or maximum_time_difference <= 0
+        ):
+            raise ValueError(
+                "Invalid evidence time tolerance"
+            )
 
         self.maximum_time_difference = (
             maximum_time_difference
@@ -31,6 +46,12 @@ class EvidenceQualifier:
         source = event.get("source") or {}
         destination = event.get("destination") or {}
 
+        if not isinstance(source, dict):
+            return None
+
+        if not isinstance(destination, dict):
+            return None
+
         return (
             source.get("device_id"),
             destination.get("device_id"),
@@ -38,47 +59,84 @@ class EvidenceQualifier:
             destination.get("port")
         )
 
-    def qualify(
+    @staticmethod
+    def protocol(event):
+
+        value = event.get("protocol")
+
+        if not isinstance(value, str):
+            return ""
+
+        return value.strip().lower()
+
+    @staticmethod
+    def valid_endpoints(endpoints):
+
+        if endpoints is None:
+            return False
+
+        source, destination, sport, dport = endpoints
+
+        return (
+            isinstance(source, str)
+            and bool(source)
+            and isinstance(destination, str)
+            and bool(destination)
+            and source != destination
+            and type(sport) is int
+            and type(dport) is int
+            and 0 <= sport <= 65535
+            and 0 <= dport <= 65535
+        )
+
+    @staticmethod
+    def safe_timestamp(value):
+
+        if not isinstance(value, str):
+            return None
+
+        try:
+            return parse_time(value)
+
+        except (
+            ValueError,
+            TypeError,
+            OverflowError
+        ):
+            return None
+
+    @staticmethod
+    def flow_duration(event):
+
+        metrics = event.get("metrics") or {}
+
+        if not isinstance(metrics, dict):
+            return None
+
+        duration = metrics.get("duration", 0)
+
+        if (
+            isinstance(duration, bool)
+            or not isinstance(duration, (int, float))
+            or not math.isfinite(duration)
+            or duration < 0
+        ):
+            return None
+
+        return duration
+
+    def build_alert_index(
         self,
-        event,
         alerts,
-        zeek_session,
         suricata_session
     ):
 
-        if event.get("sensor") != "zeek":
-            return None
-
-        if event.get("session_id") != zeek_session:
-            return None
-
-        if event.get("event_type") != "flow_end":
-            return None
-
-        source, destination, source_port, destination_port = (
-            self.endpoints(event)
-        )
-
-        if not source or not destination:
-            return None
-
-        if source == destination:
-            return None
-
-        protocol = str(
-            event.get("protocol") or ""
-        ).lower()
-
-        if not protocol:
-            return None
-
-        timestamp = parse_time(
-            event["timestamp"]
-        )
-
-        matching = []
+        index = defaultdict(list)
 
         for alert in alerts:
+
+            if not isinstance(alert, dict):
+                continue
 
             if alert.get("sensor") != "suricata":
                 continue
@@ -89,53 +147,175 @@ class EvidenceQualifier:
             if alert.get("event_type") != "alert":
                 continue
 
-            signature = (
-                alert.get("security") or {}
-            ).get("signature_id")
+            security = alert.get("security") or {}
 
-            if signature not in QUALIFYING_SIGNATURES:
+            if not isinstance(security, dict):
                 continue
 
-            if self.endpoints(alert) != (
-                source,
-                destination,
-                source_port,
-                destination_port
+            signature = security.get("signature_id")
+
+            if (
+                type(signature) is not int
+                or signature not in QUALIFYING_SIGNATURES
             ):
                 continue
 
-            alert_protocol = str(
-                alert.get("protocol") or ""
-            ).lower()
+            endpoints = self.endpoints(alert)
 
-            if alert_protocol != protocol:
+            if not self.valid_endpoints(endpoints):
                 continue
 
-            difference = abs(
-                (
-                    parse_time(alert["timestamp"])
-                    - timestamp
-                ).total_seconds()
+            protocol = self.protocol(alert)
+
+            if not protocol:
+                continue
+
+            timestamp = self.safe_timestamp(
+                alert.get("timestamp")
             )
 
-            if difference > self.maximum_time_difference:
+            event_id = alert.get("event_id")
+
+            if (
+                timestamp is None
+                or not isinstance(event_id, str)
+                or not event_id
+            ):
                 continue
 
-            matching.append(alert["event_id"])
+            key = (
+                suricata_session,
+                *endpoints,
+                protocol
+            )
+
+            index[key].append(
+                (timestamp, event_id)
+            )
+
+        for records in index.values():
+            records.sort()
+
+        return index
+
+    def qualify_indexed(
+        self,
+        event,
+        alert_index,
+        zeek_session,
+        suricata_session
+    ):
+
+        if not isinstance(event, dict):
+            return None
+
+        if event.get("sensor") != "zeek":
+            return None
+
+        if event.get("session_id") != zeek_session:
+            return None
+
+        if event.get("event_type") != "flow_end":
+            return None
+
+        endpoints = self.endpoints(event)
+
+        if not self.valid_endpoints(endpoints):
+            return None
+
+        source, destination, _, _ = endpoints
+
+        protocol = self.protocol(event)
+
+        if not protocol:
+            return None
+
+        event_id = event.get("event_id")
+
+        if not isinstance(event_id, str) or not event_id:
+            return None
+
+        start = self.safe_timestamp(
+            event.get("timestamp")
+        )
+
+        duration = self.flow_duration(event)
+
+        if start is None or duration is None:
+            return None
+
+        try:
+
+            tolerance = timedelta(
+                seconds=self.maximum_time_difference
+            )
+
+            end = start + timedelta(seconds=duration)
+
+            lower = start - tolerance
+            upper = end + tolerance
+
+        except OverflowError:
+            return None
+
+        key = (
+            suricata_session,
+            *endpoints,
+            protocol
+        )
+
+        matching = [
+            (timestamp, alert_id)
+            for timestamp, alert_id
+            in alert_index.get(key, ())
+            if lower <= timestamp <= upper
+        ]
 
         if not matching:
             return None
 
+        # Use the earliest qualifying alert timestamp,
+        # rather than assuming the connection start
+        # represents the suspicious activity.
+
+        evidence_time = min(
+            timestamp
+            for timestamp, _ in matching
+        )
+
         return {
             "communication": CommunicationEvidence(
-                evidence_id=event["event_id"],
+                evidence_id=event_id,
                 source_device=source,
                 destination_device=destination,
-                timestamp=event["timestamp"],
+                timestamp=evidence_time.isoformat(),
                 protocol=protocol,
                 capture_session=zeek_session,
                 protocol_evidence=True
             ),
 
-            "supporting_alert_ids": sorted(set(matching))
+            "supporting_alert_ids": sorted({
+                alert_id
+                for _, alert_id in matching
+            })
         }
+
+    def qualify(
+        self,
+        event,
+        alerts,
+        zeek_session,
+        suricata_session
+    ):
+
+        alert_index = self.build_alert_index(
+            alerts,
+            suricata_session
+        )
+
+        return self.qualify_indexed(
+            event,
+            alert_index,
+            zeek_session,
+            suricata_session
+        )

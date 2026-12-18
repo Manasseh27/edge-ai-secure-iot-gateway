@@ -160,13 +160,18 @@ class LiveCorrelationAdapter:
             for row in alert_rows
         ]
 
+        alert_index = self.qualifier.build_alert_index(
+            alerts,
+            suricata_session
+        )
+
         for row in event_rows:
 
             event = json.loads(row[0])
 
-            result = self.qualifier.qualify(
+            result = self.qualifier.qualify_indexed(
                 event,
-                alerts,
+                alert_index,
                 zeek_session,
                 suricata_session
             )
