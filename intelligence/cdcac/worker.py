@@ -21,6 +21,8 @@ from intelligence.cdcac.adapter import LiveCorrelationAdapter
 from intelligence.cdcac.processor import CorrelationProcessor
 
 from intelligence.cdcac.storage import CorrelationStorage
+from intelligence.cdcac.incidents import IncidentStore
+from intelligence.cdcac.incident_pipeline import persist_cycle
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -110,6 +112,19 @@ def main():
             store.connection
         )
 
+        incidents = IncidentStore(
+            store.connection,
+            episode_gap_seconds=configuration[
+                "correlation"
+            ]["temporal_window_seconds"]
+        )
+
+        identity = {
+            "model_version": version,
+            "model_manifest_sha256": manifest_hash,
+            "policy_version": risk["policy_version"]
+        }
+
         print("=" * 70)
         print("EDGE AI SECURE IoT GATEWAY")
         print("LIVE CDCAC CORRELATION ENGINE")
@@ -153,9 +168,14 @@ def main():
                         and capture_session("suricata") == suricata_session
                     ):
 
-                        with store.connection:
-
-                            storage.insert(snapshot)
+                        persistence = persist_cycle(
+                            store.connection,
+                            storage,
+                            incidents,
+                            snapshot,
+                            evidence,
+                            identity
+                        )
 
                         latency = (
                             time.monotonic() - started
@@ -168,6 +188,9 @@ def main():
                             f"edges={snapshot['edge_count']} "
                             f"chains={snapshot['chain_count']} "
                             f"candidates={snapshot['alert_candidate_count']} "
+                            f"incidents_created={persistence['created']} "
+                            f"incidents_updated={persistence['consolidated']} "
+                            f"duplicates={persistence['duplicate']} "
                             f"cycle={latency:.2f}ms"
                         )
 
