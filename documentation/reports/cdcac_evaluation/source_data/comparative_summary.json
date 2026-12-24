@@ -1,0 +1,117 @@
+{
+  "evaluation_type": "controlled_synthetic_benchmark",
+  "seed": 42,
+  "trials_per_scenario": 30,
+  "scenario_types": 9,
+  "scenario_instances": 270,
+  "algorithm_evaluations": 1080,
+  "configuration": {
+    "algorithm_version": "1.0.0",
+    "correlation": {
+      "minimum_device_risk": 50,
+      "temporal_window_seconds": 90,
+      "minimum_chain_depth": 3,
+      "maximum_chain_depth": 5,
+      "require_communication_evidence": true,
+      "require_protocol_evidence": true
+    },
+    "propagation": {
+      "depth_weight": 20,
+      "temporal_weight": 500,
+      "minimum_time_spread_seconds": 5,
+      "maximum_score": 100,
+      "alert_threshold": 70
+    },
+    "processing": {
+      "interval_seconds": 5,
+      "history_seconds": 300
+    },
+    "enforcement": {
+      "automatic_quarantine": false
+    }
+  },
+  "metrics": {
+    "individual_risk": {
+      "samples": 270,
+      "true_positive": 120,
+      "true_negative": 30,
+      "false_positive": 120,
+      "false_negative": 0,
+      "accuracy": 0.5555555555555556,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1_score": 0.6666666666666666,
+      "specificity": 0.2,
+      "false_positive_rate": 0.8,
+      "false_negative_rate": 0.0,
+      "mean_latency_ms": 0.0006641703703703704,
+      "median_latency_ms": 0.0006000000000000001,
+      "p95_latency_ms": 0.0008261000000000001,
+      "p99_latency_ms": 0.00189354,
+      "maximum_latency_ms": 0.008951
+    },
+    "temporal_only": {
+      "samples": 270,
+      "true_positive": 101,
+      "true_negative": 30,
+      "false_positive": 120,
+      "false_negative": 19,
+      "accuracy": 0.48518518518518516,
+      "precision": 0.45701357466063347,
+      "recall": 0.8416666666666667,
+      "f1_score": 0.5923753665689149,
+      "specificity": 0.2,
+      "false_positive_rate": 0.8,
+      "false_negative_rate": 0.15833333333333333,
+      "mean_latency_ms": 0.0545590037037037,
+      "median_latency_ms": 0.048751,
+      "p95_latency_ms": 0.13315890000000008,
+      "p99_latency_ms": 0.19085301000000002,
+      "maximum_latency_ms": 0.425214
+    },
+    "communication_aware": {
+      "samples": 270,
+      "true_positive": 30,
+      "true_negative": 90,
+      "false_positive": 60,
+      "false_negative": 90,
+      "accuracy": 0.4444444444444444,
+      "precision": 0.3333333333333333,
+      "recall": 0.25,
+      "f1_score": 0.28571428571428575,
+      "specificity": 0.6,
+      "false_positive_rate": 0.4,
+      "false_negative_rate": 0.75,
+      "mean_latency_ms": 0.026348874074074075,
+      "median_latency_ms": 0.0249115,
+      "p95_latency_ms": 0.0388606,
+      "p99_latency_ms": 0.12415680000000005,
+      "maximum_latency_ms": 0.165955
+    },
+    "proposed_cdcac": {
+      "samples": 270,
+      "true_positive": 30,
+      "true_negative": 120,
+      "false_positive": 30,
+      "false_negative": 90,
+      "accuracy": 0.5555555555555556,
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1_score": 0.3333333333333333,
+      "specificity": 0.8,
+      "false_positive_rate": 0.2,
+      "false_negative_rate": 0.75,
+      "mean_latency_ms": 0.029904385185185185,
+      "median_latency_ms": 0.0229315,
+      "p95_latency_ms": 0.03872475,
+      "p99_latency_ms": 0.16776844000000005,
+      "maximum_latency_ms": 1.195153
+    }
+  },
+  "limitations": [
+    "Synthetic scenario labels are assigned by design.",
+    "Results do not represent real-world detection accuracy.",
+    "Latency measures detector execution only.",
+    "No production telemetry records were modified."
+  ]
+}

@@ -1,0 +1,1242 @@
+{
+  "evaluation_type": "exploratory_synthetic_parameter_sensitivity",
+  "seed": 73,
+  "trials_per_scenario": 30,
+  "configurations_tested": 12,
+  "scenario_instances": 270,
+  "total_evaluations": 3240,
+  "production_configuration_modified": false,
+  "results": [
+    {
+      "parameter": "baseline",
+      "value": null,
+      "configuration": {
+        "algorithm_version": "1.0.0",
+        "correlation": {
+          "minimum_device_risk": 50,
+          "temporal_window_seconds": 90,
+          "minimum_chain_depth": 3,
+          "maximum_chain_depth": 5,
+          "require_communication_evidence": true,
+          "require_protocol_evidence": true
+        },
+        "propagation": {
+          "depth_weight": 20,
+          "temporal_weight": 500,
+          "minimum_time_spread_seconds": 5,
+          "maximum_score": 100,
+          "alert_threshold": 70
+        },
+        "processing": {
+          "interval_seconds": 5,
+          "history_seconds": 300
+        },
+        "enforcement": {
+          "automatic_quarantine": false
+        }
+      },
+      "metrics": {
+        "samples": 270,
+        "true_positive": 30,
+        "true_negative": 120,
+        "false_positive": 30,
+        "false_negative": 90,
+        "accuracy": 0.5555555555555556,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1_score": 0.3333333333333333,
+        "specificity": 0.8,
+        "false_positive_rate": 0.2,
+        "false_negative_rate": 0.75,
+        "mean_latency_ms": 0.027300662962962963,
+        "median_latency_ms": 0.019375,
+        "p95_latency_ms": 0.05413705000000001,
+        "p99_latency_ms": 0.13788804000000002,
+        "maximum_latency_ms": 0.580093
+      },
+      "scenario_results": {
+        "normal_behavior": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unrelated_device_risks": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unqualified_communication": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "benign_qualified_coincidence": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": false
+        },
+        "incorrect_direction": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "valid_multi_device_chain": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        },
+        "incomplete_sensor_visibility": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "low_risk_activity": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "slow_propagation": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        }
+      },
+      "relative_to_baseline": {
+        "precision_change": 0.0,
+        "recall_change": 0.0,
+        "f1_change": 0.0,
+        "false_positive_change": 0,
+        "false_negative_change": 0
+      }
+    },
+    {
+      "parameter": "minimum_device_risk",
+      "value": 35,
+      "configuration": {
+        "algorithm_version": "1.0.0",
+        "correlation": {
+          "minimum_device_risk": 35,
+          "temporal_window_seconds": 90,
+          "minimum_chain_depth": 3,
+          "maximum_chain_depth": 5,
+          "require_communication_evidence": true,
+          "require_protocol_evidence": true
+        },
+        "propagation": {
+          "depth_weight": 20,
+          "temporal_weight": 500,
+          "minimum_time_spread_seconds": 5,
+          "maximum_score": 100,
+          "alert_threshold": 70
+        },
+        "processing": {
+          "interval_seconds": 5,
+          "history_seconds": 300
+        },
+        "enforcement": {
+          "automatic_quarantine": false
+        }
+      },
+      "metrics": {
+        "samples": 270,
+        "true_positive": 60,
+        "true_negative": 120,
+        "false_positive": 30,
+        "false_negative": 60,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1_score": 0.5714285714285715,
+        "specificity": 0.8,
+        "false_positive_rate": 0.2,
+        "false_negative_rate": 0.5,
+        "mean_latency_ms": 0.02936790740740741,
+        "median_latency_ms": 0.022912500000000002,
+        "p95_latency_ms": 0.03709510000000002,
+        "p99_latency_ms": 0.14221930000000002,
+        "maximum_latency_ms": 1.092174
+      },
+      "scenario_results": {
+        "normal_behavior": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unrelated_device_risks": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unqualified_communication": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "benign_qualified_coincidence": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": false
+        },
+        "incorrect_direction": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "valid_multi_device_chain": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        },
+        "incomplete_sensor_visibility": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "low_risk_activity": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        },
+        "slow_propagation": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        }
+      },
+      "relative_to_baseline": {
+        "precision_change": 0.16666666666666663,
+        "recall_change": 0.25,
+        "f1_change": 0.2380952380952382,
+        "false_positive_change": 0,
+        "false_negative_change": -30
+      }
+    },
+    {
+      "parameter": "minimum_device_risk",
+      "value": 45,
+      "configuration": {
+        "algorithm_version": "1.0.0",
+        "correlation": {
+          "minimum_device_risk": 45,
+          "temporal_window_seconds": 90,
+          "minimum_chain_depth": 3,
+          "maximum_chain_depth": 5,
+          "require_communication_evidence": true,
+          "require_protocol_evidence": true
+        },
+        "propagation": {
+          "depth_weight": 20,
+          "temporal_weight": 500,
+          "minimum_time_spread_seconds": 5,
+          "maximum_score": 100,
+          "alert_threshold": 70
+        },
+        "processing": {
+          "interval_seconds": 5,
+          "history_seconds": 300
+        },
+        "enforcement": {
+          "automatic_quarantine": false
+        }
+      },
+      "metrics": {
+        "samples": 270,
+        "true_positive": 30,
+        "true_negative": 120,
+        "false_positive": 30,
+        "false_negative": 90,
+        "accuracy": 0.5555555555555556,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1_score": 0.3333333333333333,
+        "specificity": 0.8,
+        "false_positive_rate": 0.2,
+        "false_negative_rate": 0.75,
+        "mean_latency_ms": 0.020370044444444443,
+        "median_latency_ms": 0.017242,
+        "p95_latency_ms": 0.0323002,
+        "p99_latency_ms": 0.11186928,
+        "maximum_latency_ms": 0.146314
+      },
+      "scenario_results": {
+        "normal_behavior": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unrelated_device_risks": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unqualified_communication": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "benign_qualified_coincidence": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": false
+        },
+        "incorrect_direction": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "valid_multi_device_chain": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        },
+        "incomplete_sensor_visibility": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "low_risk_activity": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "slow_propagation": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        }
+      },
+      "relative_to_baseline": {
+        "precision_change": 0.0,
+        "recall_change": 0.0,
+        "f1_change": 0.0,
+        "false_positive_change": 0,
+        "false_negative_change": 0
+      }
+    },
+    {
+      "parameter": "minimum_device_risk",
+      "value": 55,
+      "configuration": {
+        "algorithm_version": "1.0.0",
+        "correlation": {
+          "minimum_device_risk": 55,
+          "temporal_window_seconds": 90,
+          "minimum_chain_depth": 3,
+          "maximum_chain_depth": 5,
+          "require_communication_evidence": true,
+          "require_protocol_evidence": true
+        },
+        "propagation": {
+          "depth_weight": 20,
+          "temporal_weight": 500,
+          "minimum_time_spread_seconds": 5,
+          "maximum_score": 100,
+          "alert_threshold": 70
+        },
+        "processing": {
+          "interval_seconds": 5,
+          "history_seconds": 300
+        },
+        "enforcement": {
+          "automatic_quarantine": false
+        }
+      },
+      "metrics": {
+        "samples": 270,
+        "true_positive": 30,
+        "true_negative": 120,
+        "false_positive": 30,
+        "false_negative": 90,
+        "accuracy": 0.5555555555555556,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1_score": 0.3333333333333333,
+        "specificity": 0.8,
+        "false_positive_rate": 0.2,
+        "false_negative_rate": 0.75,
+        "mean_latency_ms": 0.02018558888888889,
+        "median_latency_ms": 0.0166645,
+        "p95_latency_ms": 0.03510975000000002,
+        "p99_latency_ms": 0.10968883000000001,
+        "maximum_latency_ms": 0.130885
+      },
+      "scenario_results": {
+        "normal_behavior": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unrelated_device_risks": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unqualified_communication": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "benign_qualified_coincidence": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": false
+        },
+        "incorrect_direction": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "valid_multi_device_chain": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        },
+        "incomplete_sensor_visibility": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "low_risk_activity": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "slow_propagation": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        }
+      },
+      "relative_to_baseline": {
+        "precision_change": 0.0,
+        "recall_change": 0.0,
+        "f1_change": 0.0,
+        "false_positive_change": 0,
+        "false_negative_change": 0
+      }
+    },
+    {
+      "parameter": "minimum_device_risk",
+      "value": 65,
+      "configuration": {
+        "algorithm_version": "1.0.0",
+        "correlation": {
+          "minimum_device_risk": 65,
+          "temporal_window_seconds": 90,
+          "minimum_chain_depth": 3,
+          "maximum_chain_depth": 5,
+          "require_communication_evidence": true,
+          "require_protocol_evidence": true
+        },
+        "propagation": {
+          "depth_weight": 20,
+          "temporal_weight": 500,
+          "minimum_time_spread_seconds": 5,
+          "maximum_score": 100,
+          "alert_threshold": 70
+        },
+        "processing": {
+          "interval_seconds": 5,
+          "history_seconds": 300
+        },
+        "enforcement": {
+          "automatic_quarantine": false
+        }
+      },
+      "metrics": {
+        "samples": 270,
+        "true_positive": 30,
+        "true_negative": 120,
+        "false_positive": 30,
+        "false_negative": 90,
+        "accuracy": 0.5555555555555556,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1_score": 0.3333333333333333,
+        "specificity": 0.8,
+        "false_positive_rate": 0.2,
+        "false_negative_rate": 0.75,
+        "mean_latency_ms": 0.020485096296296298,
+        "median_latency_ms": 0.016313,
+        "p95_latency_ms": 0.03134605,
+        "p99_latency_ms": 0.11391064000000006,
+        "maximum_latency_ms": 0.374353
+      },
+      "scenario_results": {
+        "normal_behavior": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unrelated_device_risks": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unqualified_communication": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "benign_qualified_coincidence": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": false
+        },
+        "incorrect_direction": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "valid_multi_device_chain": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        },
+        "incomplete_sensor_visibility": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "low_risk_activity": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "slow_propagation": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        }
+      },
+      "relative_to_baseline": {
+        "precision_change": 0.0,
+        "recall_change": 0.0,
+        "f1_change": 0.0,
+        "false_positive_change": 0,
+        "false_negative_change": 0
+      }
+    },
+    {
+      "parameter": "temporal_window_seconds",
+      "value": 30,
+      "configuration": {
+        "algorithm_version": "1.0.0",
+        "correlation": {
+          "minimum_device_risk": 50,
+          "temporal_window_seconds": 30,
+          "minimum_chain_depth": 3,
+          "maximum_chain_depth": 5,
+          "require_communication_evidence": true,
+          "require_protocol_evidence": true
+        },
+        "propagation": {
+          "depth_weight": 20,
+          "temporal_weight": 500,
+          "minimum_time_spread_seconds": 5,
+          "maximum_score": 100,
+          "alert_threshold": 70
+        },
+        "processing": {
+          "interval_seconds": 5,
+          "history_seconds": 300
+        },
+        "enforcement": {
+          "automatic_quarantine": false
+        }
+      },
+      "metrics": {
+        "samples": 270,
+        "true_positive": 30,
+        "true_negative": 120,
+        "false_positive": 30,
+        "false_negative": 90,
+        "accuracy": 0.5555555555555556,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1_score": 0.3333333333333333,
+        "specificity": 0.8,
+        "false_positive_rate": 0.2,
+        "false_negative_rate": 0.75,
+        "mean_latency_ms": 0.01930572962962963,
+        "median_latency_ms": 0.0164475,
+        "p95_latency_ms": 0.031697,
+        "p99_latency_ms": 0.10971040000000006,
+        "maximum_latency_ms": 0.141064
+      },
+      "scenario_results": {
+        "normal_behavior": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unrelated_device_risks": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unqualified_communication": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "benign_qualified_coincidence": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": false
+        },
+        "incorrect_direction": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "valid_multi_device_chain": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        },
+        "incomplete_sensor_visibility": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "low_risk_activity": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "slow_propagation": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        }
+      },
+      "relative_to_baseline": {
+        "precision_change": 0.0,
+        "recall_change": 0.0,
+        "f1_change": 0.0,
+        "false_positive_change": 0,
+        "false_negative_change": 0
+      }
+    },
+    {
+      "parameter": "temporal_window_seconds",
+      "value": 45,
+      "configuration": {
+        "algorithm_version": "1.0.0",
+        "correlation": {
+          "minimum_device_risk": 50,
+          "temporal_window_seconds": 45,
+          "minimum_chain_depth": 3,
+          "maximum_chain_depth": 5,
+          "require_communication_evidence": true,
+          "require_protocol_evidence": true
+        },
+        "propagation": {
+          "depth_weight": 20,
+          "temporal_weight": 500,
+          "minimum_time_spread_seconds": 5,
+          "maximum_score": 100,
+          "alert_threshold": 70
+        },
+        "processing": {
+          "interval_seconds": 5,
+          "history_seconds": 300
+        },
+        "enforcement": {
+          "automatic_quarantine": false
+        }
+      },
+      "metrics": {
+        "samples": 270,
+        "true_positive": 30,
+        "true_negative": 120,
+        "false_positive": 30,
+        "false_negative": 90,
+        "accuracy": 0.5555555555555556,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1_score": 0.3333333333333333,
+        "specificity": 0.8,
+        "false_positive_rate": 0.2,
+        "false_negative_rate": 0.75,
+        "mean_latency_ms": 0.021786485185185184,
+        "median_latency_ms": 0.017651,
+        "p95_latency_ms": 0.0340171,
+        "p99_latency_ms": 0.12117942000000001,
+        "maximum_latency_ms": 0.179638
+      },
+      "scenario_results": {
+        "normal_behavior": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unrelated_device_risks": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unqualified_communication": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "benign_qualified_coincidence": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": false
+        },
+        "incorrect_direction": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "valid_multi_device_chain": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        },
+        "incomplete_sensor_visibility": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "low_risk_activity": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "slow_propagation": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        }
+      },
+      "relative_to_baseline": {
+        "precision_change": 0.0,
+        "recall_change": 0.0,
+        "f1_change": 0.0,
+        "false_positive_change": 0,
+        "false_negative_change": 0
+      }
+    },
+    {
+      "parameter": "temporal_window_seconds",
+      "value": 180,
+      "configuration": {
+        "algorithm_version": "1.0.0",
+        "correlation": {
+          "minimum_device_risk": 50,
+          "temporal_window_seconds": 180,
+          "minimum_chain_depth": 3,
+          "maximum_chain_depth": 5,
+          "require_communication_evidence": true,
+          "require_protocol_evidence": true
+        },
+        "propagation": {
+          "depth_weight": 20,
+          "temporal_weight": 500,
+          "minimum_time_spread_seconds": 5,
+          "maximum_score": 100,
+          "alert_threshold": 70
+        },
+        "processing": {
+          "interval_seconds": 5,
+          "history_seconds": 300
+        },
+        "enforcement": {
+          "automatic_quarantine": false
+        }
+      },
+      "metrics": {
+        "samples": 270,
+        "true_positive": 30,
+        "true_negative": 120,
+        "false_positive": 30,
+        "false_negative": 90,
+        "accuracy": 0.5555555555555556,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1_score": 0.3333333333333333,
+        "specificity": 0.8,
+        "false_positive_rate": 0.2,
+        "false_negative_rate": 0.75,
+        "mean_latency_ms": 0.02726607037037037,
+        "median_latency_ms": 0.0220165,
+        "p95_latency_ms": 0.046324100000000014,
+        "p99_latency_ms": 0.14300589000000002,
+        "maximum_latency_ms": 0.167999
+      },
+      "scenario_results": {
+        "normal_behavior": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unrelated_device_risks": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unqualified_communication": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "benign_qualified_coincidence": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": false
+        },
+        "incorrect_direction": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "valid_multi_device_chain": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        },
+        "incomplete_sensor_visibility": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "low_risk_activity": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "slow_propagation": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        }
+      },
+      "relative_to_baseline": {
+        "precision_change": 0.0,
+        "recall_change": 0.0,
+        "f1_change": 0.0,
+        "false_positive_change": 0,
+        "false_negative_change": 0
+      }
+    },
+    {
+      "parameter": "alert_threshold",
+      "value": 60,
+      "configuration": {
+        "algorithm_version": "1.0.0",
+        "correlation": {
+          "minimum_device_risk": 50,
+          "temporal_window_seconds": 90,
+          "minimum_chain_depth": 3,
+          "maximum_chain_depth": 5,
+          "require_communication_evidence": true,
+          "require_protocol_evidence": true
+        },
+        "propagation": {
+          "depth_weight": 20,
+          "temporal_weight": 500,
+          "minimum_time_spread_seconds": 5,
+          "maximum_score": 100,
+          "alert_threshold": 60
+        },
+        "processing": {
+          "interval_seconds": 5,
+          "history_seconds": 300
+        },
+        "enforcement": {
+          "automatic_quarantine": false
+        }
+      },
+      "metrics": {
+        "samples": 270,
+        "true_positive": 60,
+        "true_negative": 120,
+        "false_positive": 30,
+        "false_negative": 60,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1_score": 0.5714285714285715,
+        "specificity": 0.8,
+        "false_positive_rate": 0.2,
+        "false_negative_rate": 0.5,
+        "mean_latency_ms": 0.024587225925925927,
+        "median_latency_ms": 0.0200085,
+        "p95_latency_ms": 0.03837320000000002,
+        "p99_latency_ms": 0.13723251000000003,
+        "maximum_latency_ms": 0.199487
+      },
+      "scenario_results": {
+        "normal_behavior": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unrelated_device_risks": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unqualified_communication": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "benign_qualified_coincidence": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": false
+        },
+        "incorrect_direction": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "valid_multi_device_chain": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        },
+        "incomplete_sensor_visibility": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "low_risk_activity": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "slow_propagation": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        }
+      },
+      "relative_to_baseline": {
+        "precision_change": 0.16666666666666663,
+        "recall_change": 0.25,
+        "f1_change": 0.2380952380952382,
+        "false_positive_change": 0,
+        "false_negative_change": -30
+      }
+    },
+    {
+      "parameter": "alert_threshold",
+      "value": 65,
+      "configuration": {
+        "algorithm_version": "1.0.0",
+        "correlation": {
+          "minimum_device_risk": 50,
+          "temporal_window_seconds": 90,
+          "minimum_chain_depth": 3,
+          "maximum_chain_depth": 5,
+          "require_communication_evidence": true,
+          "require_protocol_evidence": true
+        },
+        "propagation": {
+          "depth_weight": 20,
+          "temporal_weight": 500,
+          "minimum_time_spread_seconds": 5,
+          "maximum_score": 100,
+          "alert_threshold": 65
+        },
+        "processing": {
+          "interval_seconds": 5,
+          "history_seconds": 300
+        },
+        "enforcement": {
+          "automatic_quarantine": false
+        }
+      },
+      "metrics": {
+        "samples": 270,
+        "true_positive": 60,
+        "true_negative": 120,
+        "false_positive": 30,
+        "false_negative": 60,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1_score": 0.5714285714285715,
+        "specificity": 0.8,
+        "false_positive_rate": 0.2,
+        "false_negative_rate": 0.5,
+        "mean_latency_ms": 0.020451774074074076,
+        "median_latency_ms": 0.0171225,
+        "p95_latency_ms": 0.03205525,
+        "p99_latency_ms": 0.11715538,
+        "maximum_latency_ms": 0.141695
+      },
+      "scenario_results": {
+        "normal_behavior": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unrelated_device_risks": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unqualified_communication": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "benign_qualified_coincidence": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": false
+        },
+        "incorrect_direction": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "valid_multi_device_chain": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        },
+        "incomplete_sensor_visibility": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "low_risk_activity": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "slow_propagation": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        }
+      },
+      "relative_to_baseline": {
+        "precision_change": 0.16666666666666663,
+        "recall_change": 0.25,
+        "f1_change": 0.2380952380952382,
+        "false_positive_change": 0,
+        "false_negative_change": -30
+      }
+    },
+    {
+      "parameter": "alert_threshold",
+      "value": 75,
+      "configuration": {
+        "algorithm_version": "1.0.0",
+        "correlation": {
+          "minimum_device_risk": 50,
+          "temporal_window_seconds": 90,
+          "minimum_chain_depth": 3,
+          "maximum_chain_depth": 5,
+          "require_communication_evidence": true,
+          "require_protocol_evidence": true
+        },
+        "propagation": {
+          "depth_weight": 20,
+          "temporal_weight": 500,
+          "minimum_time_spread_seconds": 5,
+          "maximum_score": 100,
+          "alert_threshold": 75
+        },
+        "processing": {
+          "interval_seconds": 5,
+          "history_seconds": 300
+        },
+        "enforcement": {
+          "automatic_quarantine": false
+        }
+      },
+      "metrics": {
+        "samples": 270,
+        "true_positive": 30,
+        "true_negative": 120,
+        "false_positive": 30,
+        "false_negative": 90,
+        "accuracy": 0.5555555555555556,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1_score": 0.3333333333333333,
+        "specificity": 0.8,
+        "false_positive_rate": 0.2,
+        "false_negative_rate": 0.75,
+        "mean_latency_ms": 0.026881437037037038,
+        "median_latency_ms": 0.0216315,
+        "p95_latency_ms": 0.045144800000000006,
+        "p99_latency_ms": 0.17444075000000003,
+        "maximum_latency_ms": 0.23042
+      },
+      "scenario_results": {
+        "normal_behavior": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unrelated_device_risks": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unqualified_communication": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "benign_qualified_coincidence": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": false
+        },
+        "incorrect_direction": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "valid_multi_device_chain": {
+          "samples": 30,
+          "detections": 30,
+          "ground_truth": true
+        },
+        "incomplete_sensor_visibility": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "low_risk_activity": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "slow_propagation": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        }
+      },
+      "relative_to_baseline": {
+        "precision_change": 0.0,
+        "recall_change": 0.0,
+        "f1_change": 0.0,
+        "false_positive_change": 0,
+        "false_negative_change": 0
+      }
+    },
+    {
+      "parameter": "alert_threshold",
+      "value": 85,
+      "configuration": {
+        "algorithm_version": "1.0.0",
+        "correlation": {
+          "minimum_device_risk": 50,
+          "temporal_window_seconds": 90,
+          "minimum_chain_depth": 3,
+          "maximum_chain_depth": 5,
+          "require_communication_evidence": true,
+          "require_protocol_evidence": true
+        },
+        "propagation": {
+          "depth_weight": 20,
+          "temporal_weight": 500,
+          "minimum_time_spread_seconds": 5,
+          "maximum_score": 100,
+          "alert_threshold": 85
+        },
+        "processing": {
+          "interval_seconds": 5,
+          "history_seconds": 300
+        },
+        "enforcement": {
+          "automatic_quarantine": false
+        }
+      },
+      "metrics": {
+        "samples": 270,
+        "true_positive": 18,
+        "true_negative": 134,
+        "false_positive": 16,
+        "false_negative": 102,
+        "accuracy": 0.562962962962963,
+        "precision": 0.5294117647058824,
+        "recall": 0.15,
+        "f1_score": 0.23376623376623373,
+        "specificity": 0.8933333333333333,
+        "false_positive_rate": 0.10666666666666667,
+        "false_negative_rate": 0.85,
+        "mean_latency_ms": 0.02945797037037037,
+        "median_latency_ms": 0.025556000000000002,
+        "p95_latency_ms": 0.046170100000000006,
+        "p99_latency_ms": 0.1641008,
+        "maximum_latency_ms": 0.183874
+      },
+      "scenario_results": {
+        "normal_behavior": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unrelated_device_risks": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "unqualified_communication": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "benign_qualified_coincidence": {
+          "samples": 30,
+          "detections": 16,
+          "ground_truth": false
+        },
+        "incorrect_direction": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": false
+        },
+        "valid_multi_device_chain": {
+          "samples": 30,
+          "detections": 18,
+          "ground_truth": true
+        },
+        "incomplete_sensor_visibility": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "low_risk_activity": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        },
+        "slow_propagation": {
+          "samples": 30,
+          "detections": 0,
+          "ground_truth": true
+        }
+      },
+      "relative_to_baseline": {
+        "precision_change": 0.02941176470588236,
+        "recall_change": -0.1,
+        "f1_change": -0.09956709956709958,
+        "false_positive_change": -14,
+        "false_negative_change": 12
+      }
+    }
+  ],
+  "limitations": [
+    "Only one parameter changes at a time.",
+    "The same generated dataset is used for each variant.",
+    "A different seed does not create independent real-world evidence.",
+    "Results are exploratory and must not justify automatic deployment.",
+    "No missing sensor evidence is fabricated."
+  ]
+}

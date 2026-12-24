@@ -1,0 +1,336 @@
+{
+  "evaluation_type": "synthetic_graph_scalability",
+  "configuration": {
+    "algorithm_version": "1.0.0",
+    "correlation": {
+      "minimum_device_risk": 50,
+      "temporal_window_seconds": 90,
+      "minimum_chain_depth": 3,
+      "maximum_chain_depth": 5,
+      "require_communication_evidence": true,
+      "require_protocol_evidence": true
+    },
+    "propagation": {
+      "depth_weight": 20,
+      "temporal_weight": 500,
+      "minimum_time_spread_seconds": 5,
+      "maximum_score": 100,
+      "alert_threshold": 70
+    },
+    "processing": {
+      "interval_seconds": 5,
+      "history_seconds": 300
+    },
+    "enforcement": {
+      "automatic_quarantine": false
+    }
+  },
+  "repeats_per_case": 5,
+  "timeout_seconds": 30,
+  "results": [
+    {
+      "status": "completed",
+      "workload": "sparse",
+      "input_observations": 5,
+      "input_communications": 4,
+      "unique_devices": 5,
+      "repeats": 5,
+      "graph_nodes": 5,
+      "graph_edges": 4,
+      "correlation_chains": 6,
+      "alert_candidates": 6,
+      "mean_wall_ms": 0.2381818,
+      "median_wall_ms": 0.087221,
+      "p95_wall_ms": 0.6970695999999998,
+      "maximum_wall_ms": 0.846476,
+      "mean_cpu_ms": 0.22930779999999998,
+      "peak_process_memory_mib": 35.1484375,
+      "peak_memory_growth_mib": 0.0,
+      "wall_samples_ms": [
+        0.846476,
+        0.087221,
+        0.075656,
+        0.099444,
+        0.082112
+      ],
+      "cpu_samples_ms": [
+        0.804711,
+        0.086346,
+        0.075099,
+        0.098878,
+        0.081505
+      ]
+    },
+    {
+      "status": "completed",
+      "workload": "sparse",
+      "input_observations": 20,
+      "input_communications": 16,
+      "unique_devices": 20,
+      "repeats": 5,
+      "graph_nodes": 20,
+      "graph_edges": 16,
+      "correlation_chains": 24,
+      "alert_candidates": 24,
+      "mean_wall_ms": 0.44024359999999996,
+      "median_wall_ms": 0.344788,
+      "p95_wall_ms": 0.7628141999999999,
+      "maximum_wall_ms": 0.852273,
+      "mean_cpu_ms": 0.438913,
+      "peak_process_memory_mib": 35.30859375,
+      "peak_memory_growth_mib": 0.125,
+      "wall_samples_ms": [
+        0.852273,
+        0.283841,
+        0.344788,
+        0.315337,
+        0.404979
+      ],
+      "cpu_samples_ms": [
+        0.849063,
+        0.282861,
+        0.34396,
+        0.314626,
+        0.404055
+      ]
+    },
+    {
+      "status": "completed",
+      "workload": "sparse",
+      "input_observations": 50,
+      "input_communications": 40,
+      "unique_devices": 50,
+      "repeats": 5,
+      "graph_nodes": 50,
+      "graph_edges": 40,
+      "correlation_chains": 60,
+      "alert_candidates": 60,
+      "mean_wall_ms": 1.0933464,
+      "median_wall_ms": 0.936365,
+      "p95_wall_ms": 1.6524015999999997,
+      "maximum_wall_ms": 1.820986,
+      "mean_cpu_ms": 1.091698,
+      "peak_process_memory_mib": 35.5546875,
+      "peak_memory_growth_mib": 0.375,
+      "wall_samples_ms": [
+        1.820986,
+        0.886191,
+        0.936365,
+        0.845126,
+        0.978064
+      ],
+      "cpu_samples_ms": [
+        1.817699,
+        0.88473,
+        0.935257,
+        0.844067,
+        0.976737
+      ]
+    },
+    {
+      "status": "completed",
+      "workload": "sparse",
+      "input_observations": 100,
+      "input_communications": 80,
+      "unique_devices": 100,
+      "repeats": 5,
+      "graph_nodes": 100,
+      "graph_edges": 80,
+      "correlation_chains": 120,
+      "alert_candidates": 120,
+      "mean_wall_ms": 2.858663,
+      "median_wall_ms": 2.538325,
+      "p95_wall_ms": 4.1514742,
+      "maximum_wall_ms": 4.471903,
+      "mean_cpu_ms": 2.8556212,
+      "peak_process_memory_mib": 36.03515625,
+      "peak_memory_growth_mib": 0.875,
+      "wall_samples_ms": [
+        4.471903,
+        2.538325,
+        2.869759,
+        2.214919,
+        2.198409
+      ],
+      "cpu_samples_ms": [
+        4.465672,
+        2.535781,
+        2.867191,
+        2.212979,
+        2.196483
+      ]
+    },
+    {
+      "status": "completed",
+      "workload": "dense",
+      "input_observations": 5,
+      "input_communications": 10,
+      "unique_devices": 5,
+      "repeats": 5,
+      "graph_nodes": 5,
+      "graph_edges": 10,
+      "correlation_chains": 16,
+      "alert_candidates": 16,
+      "mean_wall_ms": 0.184834,
+      "median_wall_ms": 0.10218,
+      "p95_wall_ms": 0.43801499999999993,
+      "maximum_wall_ms": 0.519459,
+      "mean_cpu_ms": 0.1838194,
+      "peak_process_memory_mib": 35.14453125,
+      "peak_memory_growth_mib": 0.0,
+      "wall_samples_ms": [
+        0.519459,
+        0.112239,
+        0.097635,
+        0.10218,
+        0.092657
+      ],
+      "cpu_samples_ms": [
+        0.516786,
+        0.111382,
+        0.097131,
+        0.101672,
+        0.092126
+      ]
+    },
+    {
+      "status": "completed",
+      "workload": "dense",
+      "input_observations": 10,
+      "input_communications": 40,
+      "unique_devices": 5,
+      "repeats": 5,
+      "graph_nodes": 10,
+      "graph_edges": 40,
+      "correlation_chains": 137,
+      "alert_candidates": 137,
+      "mean_wall_ms": 0.9396888,
+      "median_wall_ms": 0.908113,
+      "p95_wall_ms": 1.1281632,
+      "maximum_wall_ms": 1.162681,
+      "mean_cpu_ms": 0.938026,
+      "peak_process_memory_mib": 35.4453125,
+      "peak_memory_growth_mib": 0.25,
+      "wall_samples_ms": [
+        1.162681,
+        0.908113,
+        0.990092,
+        0.75307,
+        0.884488
+      ],
+      "cpu_samples_ms": [
+        1.159606,
+        0.906591,
+        0.988453,
+        0.752111,
+        0.883369
+      ]
+    },
+    {
+      "status": "completed",
+      "workload": "dense",
+      "input_observations": 15,
+      "input_communications": 90,
+      "unique_devices": 5,
+      "repeats": 5,
+      "graph_nodes": 15,
+      "graph_edges": 90,
+      "correlation_chains": 268,
+      "alert_candidates": 268,
+      "mean_wall_ms": 3.6664347999999998,
+      "median_wall_ms": 3.601585,
+      "p95_wall_ms": 3.9703749999999998,
+      "maximum_wall_ms": 4.054968,
+      "mean_cpu_ms": 3.6633598000000003,
+      "peak_process_memory_mib": 35.8828125,
+      "peak_memory_growth_mib": 0.75,
+      "wall_samples_ms": [
+        4.054968,
+        3.601585,
+        3.57475,
+        3.468868,
+        3.632003
+      ],
+      "cpu_samples_ms": [
+        4.050078,
+        3.59869,
+        3.572156,
+        3.46641,
+        3.629465
+      ]
+    },
+    {
+      "status": "completed",
+      "workload": "dense",
+      "input_observations": 20,
+      "input_communications": 160,
+      "unique_devices": 5,
+      "repeats": 5,
+      "graph_nodes": 20,
+      "graph_edges": 160,
+      "correlation_chains": 299,
+      "alert_candidates": 299,
+      "mean_wall_ms": 13.2432054,
+      "median_wall_ms": 12.692866,
+      "p95_wall_ms": 14.8701226,
+      "maximum_wall_ms": 15.264004,
+      "mean_cpu_ms": 13.234891,
+      "peak_process_memory_mib": 36.31640625,
+      "peak_memory_growth_mib": 1.125,
+      "wall_samples_ms": [
+        13.294597,
+        12.524786,
+        12.692866,
+        12.439774,
+        15.264004
+      ],
+      "cpu_samples_ms": [
+        13.285218,
+        12.517117,
+        12.685197,
+        12.432462,
+        15.254461
+      ]
+    },
+    {
+      "status": "completed",
+      "workload": "dense",
+      "input_observations": 25,
+      "input_communications": 250,
+      "unique_devices": 5,
+      "repeats": 5,
+      "graph_nodes": 25,
+      "graph_edges": 250,
+      "correlation_chains": 300,
+      "alert_candidates": 300,
+      "mean_wall_ms": 42.2295734,
+      "median_wall_ms": 40.076917,
+      "p95_wall_ms": 47.785534999999996,
+      "maximum_wall_ms": 48.613966,
+      "mean_cpu_ms": 42.2011256,
+      "peak_process_memory_mib": 35.8359375,
+      "peak_memory_growth_mib": 0.79296875,
+      "wall_samples_ms": [
+        38.384043,
+        44.471811,
+        40.076917,
+        39.60113,
+        48.613966
+      ],
+      "cpu_samples_ms": [
+        38.35264,
+        44.446878,
+        40.054832,
+        39.563004,
+        48.588274
+      ]
+    }
+  ],
+  "limitations": [
+    "Workloads use synthetic risk and communication evidence.",
+    "Latency measures graph correlation, not end-to-end detection.",
+    "Peak RSS includes the Python process and dependencies.",
+    "P95 estimates use a small number of repeated measurements.",
+    "Only tested workload sizes are supported by the results."
+  ]
+}

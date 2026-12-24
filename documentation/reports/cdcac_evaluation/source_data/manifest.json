@@ -1,0 +1,18 @@
+[
+  {
+    "filename": "comparative_summary.json",
+    "sha256": "69ab335385626e262d35d9ed4485fd3b5f1c7c01d5e0834aa8dc92da3e638816"
+  },
+  {
+    "filename": "scenario_analysis.json",
+    "sha256": "a1d5b5aff814cd9f5c67407b472ba85cbeb3491948fb0126fb002358e940568b"
+  },
+  {
+    "filename": "scalability.json",
+    "sha256": "8d0c6f2994d7749b1659e333b879a20eb3c7dc7ad0a72b4e97e98b60b97a62ba"
+  },
+  {
+    "filename": "sensitivity.json",
+    "sha256": "996401ccfae2dc11aa95fb48e238968ac54ba9d98d762a5b0e929248731539fc"
+  }
+]
