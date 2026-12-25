@@ -330,6 +330,32 @@ class TrustStorage:
 
     def record(self, assessment):
 
+        return self.record_many([assessment])[0]
+
+    def record_many(self, assessments):
+
+        assessments = list(assessments)
+
+        if not assessments:
+            raise ValueError("Empty assessment batch")
+
+        if self.connection.in_transaction:
+
+            raise RuntimeError(
+                "Assessment recording requires an idle connection"
+            )
+
+        with self.connection:
+
+            self.connection.execute("BEGIN IMMEDIATE")
+
+            return [
+                self._record_in_transaction(assessment)
+                for assessment in assessments
+            ]
+
+    def _record_in_transaction(self, assessment):
+
         assessment = validate_assessment(assessment)
 
         identifier = decision_fingerprint(assessment)
@@ -352,130 +378,121 @@ class TrustStorage:
             "assessment_status"
         ]
 
-        if self.connection.in_transaction:
-            raise RuntimeError(
-                "Assessment recording requires an idle connection"
+        existing = self.connection.execute("""
+            SELECT assessment_id
+            FROM trust_assessments
+            WHERE assessment_id = ?
+        """, (identifier,)).fetchone()
+
+        if existing is not None:
+
+            return {
+                "assessment_id": identifier,
+                "inserted": False,
+                "transition_created": False,
+                "duplicate": True
+            }
+
+        previous = self.connection.execute("""
+            SELECT
+                assessment_id,
+                evaluated_at_us,
+                decision,
+                policy_version,
+                assessment_status
+
+            FROM trust_assessments
+
+            WHERE device_id = ?
+
+            ORDER BY evaluated_at_us DESC
+
+            LIMIT 1
+        """, (device_id,)).fetchone()
+
+        if (
+            previous is not None
+            and evaluated_at_us <= previous[1]
+        ):
+
+            raise TrustConflictError(
+                "Out-of-order or conflicting assessment"
             )
 
-        with self.connection:
-
-            self.connection.execute("BEGIN IMMEDIATE")
-
-            existing = self.connection.execute("""
-                SELECT assessment_id
-                FROM trust_assessments
-                WHERE assessment_id = ?
-            """, (identifier,)).fetchone()
-
-            if existing is not None:
-
-                return {
-                    "assessment_id": identifier,
-                    "inserted": False,
-                    "transition_created": False,
-                    "duplicate": True
-                }
-
-            previous = self.connection.execute("""
-                SELECT
-                    assessment_id,
-                    evaluated_at_us,
-                    decision,
-                    policy_version,
-                    assessment_status
-
-                FROM trust_assessments
-
-                WHERE device_id = ?
-
-                ORDER BY evaluated_at_us DESC
-
-                LIMIT 1
-            """, (device_id,)).fetchone()
-
-            if (
-                previous is not None
-                and evaluated_at_us <= previous[1]
-            ):
-
-                raise TrustConflictError(
-                    "Out-of-order or conflicting assessment"
-                )
-
-            self.connection.execute("""
-                INSERT INTO trust_assessments (
-                    assessment_id,
-                    device_id,
-                    policy_version,
-                    evaluated_at,
-                    evaluated_at_us,
-                    decision,
-                    assessment_status,
-                    authorization_eligible,
-                    payload
-                )
-
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """, (
-                identifier,
+        self.connection.execute("""
+            INSERT INTO trust_assessments (
+                assessment_id,
                 device_id,
                 policy_version,
                 evaluated_at,
                 evaluated_at_us,
                 decision,
                 assessment_status,
-                int(
-                    assessment["authorization_eligible"]
-                ),
-                canonical_json(assessment)
-            ))
-
-            transition = (
-                previous is None
-                or previous[2] != decision
-                or previous[3] != policy_version
-                or previous[4] != assessment_status
+                authorization_eligible,
+                payload
             )
 
-            if transition:
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            identifier,
+            device_id,
+            policy_version,
+            evaluated_at,
+            evaluated_at_us,
+            decision,
+            assessment_status,
+            int(
+                assessment["authorization_eligible"]
+            ),
+            canonical_json(assessment)
+        ))
 
-                self.connection.execute("""
-                    INSERT INTO trust_transitions (
+        transition = (
+            previous is None
+            or previous[2] != decision
+            or previous[3] != policy_version
+            or previous[4] != assessment_status
+        )
 
-                        device_id,
+        if transition:
 
-                        previous_assessment_id,
+            self.connection.execute("""
+                INSERT INTO trust_transitions (
 
-                        current_assessment_id,
-
-                        previous_decision,
-
-                        current_decision,
-
-                        previous_policy_version,
-
-                        current_policy_version,
-
-                        previous_assessment_status,
-
-                        current_assessment_status,
-
-                        transitioned_at
-                    )
-
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """, (
                     device_id,
-                    previous[0] if previous else None,
-                    identifier,
-                    previous[2] if previous else None,
-                    decision,
-                    previous[3] if previous else None,
-                    policy_version,
-                    previous[4] if previous else None,
-                    assessment_status,
-                    evaluated_at
-                ))
+
+                    previous_assessment_id,
+
+                    current_assessment_id,
+
+                    previous_decision,
+
+                    current_decision,
+
+                    previous_policy_version,
+
+                    current_policy_version,
+
+                    previous_assessment_status,
+
+                    current_assessment_status,
+
+                    transitioned_at
+                )
+
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                device_id,
+                previous[0] if previous else None,
+                identifier,
+                previous[2] if previous else None,
+                decision,
+                previous[3] if previous else None,
+                policy_version,
+                previous[4] if previous else None,
+                assessment_status,
+                evaluated_at
+            ))
 
         return {
             "assessment_id": identifier,
