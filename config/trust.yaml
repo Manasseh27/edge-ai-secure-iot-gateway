@@ -1,0 +1,16 @@
+trust:
+  policy_version: "1.0.0"
+
+  freshness:
+    maximum_authentication_age_seconds: 120
+    maximum_risk_age_seconds: 45
+    maximum_incident_age_seconds: 30
+
+  thresholds:
+    eligible_risk_max: 30
+    restricted_risk_max: 50
+
+  enforcement:
+    mode: advisory
+    automatic_authorization: false
+    automatic_quarantine: false
