@@ -18,3 +18,4 @@ trust:
   worker:
     interval_seconds: 10
     maximum_consecutive_failures: 3
+    maximum_assessment_age_seconds: 25
