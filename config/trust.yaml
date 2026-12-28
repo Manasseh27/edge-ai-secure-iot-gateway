@@ -14,3 +14,7 @@ trust:
     mode: advisory
     automatic_authorization: false
     automatic_quarantine: false
+
+  worker:
+    interval_seconds: 10
+    maximum_consecutive_failures: 3
