@@ -1,0 +1,38 @@
+authorization:
+  policy_version: "1.0.0"
+
+  default_action: deny
+
+  enforcement:
+    mode: advisory
+    automatic_authorization: false
+    automatic_quarantine: false
+
+  rules:
+    - rule_id: AUTHZ-001
+      source_device: IOT-001
+      destination_device: IOT-005
+      protocol: udp
+      destination_port: 5000
+      purpose: Camera video telemetry
+
+    - rule_id: AUTHZ-002
+      source_device: IOT-002
+      destination_device: IOT-005
+      protocol: tcp
+      destination_port: 8080
+      purpose: HVAC environmental telemetry
+
+    - rule_id: AUTHZ-003
+      source_device: IOT-003
+      destination_device: IOT-005
+      protocol: tcp
+      destination_port: 8080
+      purpose: Smart lock status telemetry
+
+    - rule_id: AUTHZ-004
+      source_device: IOT-004
+      destination_device: IOT-005
+      protocol: tcp
+      destination_port: 8080
+      purpose: Printer operational telemetry
